@@ -17,3 +17,7 @@ Any operator inside of the backticks is specified as a special vector operation 
 As suggested by the list, vector operations mode can be escaped while still inside of the backticks. For instance, if we want to calculate the muzzle velocity of a projectile and want to do it all inside of one line of code, we could write:  
 ```%muzzleVelocity = `%aimVector * {%muzzleVelocity - %speedLoss + %client.getSpeedMod()}`;```  
 The ```%muzzleVelocity - %speedLoss + %client.getSpeedMod()``` calculation is performed as a scalar subtraction operation. Any operations performed of the vector operation escape operators are treated as scalar operations.  
+
+Even though there is no vector distance operator, we are able to use the definition of euclidean distance to find the distance between two vectors using the available syntax.  
+```%distance = `||%point1 - %point2||`;```  
+This calculates the distance using the euclidean distance formula. Additionally, eggscript is smart enough to recognize this specific syntax as a vector distance calculation and will polyfill this expression down using ```vectorDist(...)```, instead of ```vectorLen(vectorSub(...)))```.
