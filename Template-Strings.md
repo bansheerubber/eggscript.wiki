@@ -3,7 +3,7 @@ Template strings allow a programmer to forgo TorqueScript's string concatenation
 We can declare a string template as so:  
 ```%variable = $"Welcome to {%client.getPlayerName()}'s server!";```  
 This declaration will polyfill down to:  
-```%variable = "Welcome to " @ %client.getPlayerName() @ "'s server!";```  
+```%variable = "Welcome to " @ (%client.getPlayerName()) @ "'s server!";```  
 
 Another example:  
 ```%purchaseMessage = $"<br><br>\c6{%itemName} costs \c3{%price} {$MD::CurrencyName}\c6.";```  
