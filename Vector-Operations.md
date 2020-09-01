@@ -6,7 +6,7 @@ Any operator inside of the backticks is specified as a special vector operation 
 |Operator|Description|
 |--------|-----------|
 |(...)|functions as standard parentheses|
-|{...}|exits vector operations mode temporarily and allows normal number calculations to be made|
+|{...}|exits vector operations mode temporarily and allows scalar calculations to be made|
 |\|\|...\|\||gets the vector length of the expression inside of it|
 |%vector * %scalar|multiply a vector by a scalar|
 |%vector / %scalar|multiply a vector by a scalar|
