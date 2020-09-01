@@ -31,3 +31,7 @@ This calculates the distance using the euclidean distance formula. Additionally,
 ***
 
 Using the vector operations escape operators, we can explicitly specify the type of operands in division and multiplication expressions. Without the escape operators, eggscript assumes that the scalar will be on the right hand side of the ```/``` or ```*``` operator, and will print a warning to the console. This right hand scalar rule matches the order of ```vectorScale```'s arguments. However, when using the escape operators, we can have the scalar on any side of the operator that we want. For instance, ```%vector = `{%scalar} * %eyeVector`;``` will not throw an error or a warning and will be correctly polyfilled down to ```%vector = vectorScale(%eyeVector, %scalar);```.
+
+***
+
+Here are some examples of more complicated vector operations, along with their polyfills:
