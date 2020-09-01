@@ -2,6 +2,7 @@ Nobody likes doing vector math in TorqueScript. Inevitably, you will have some n
 
 The vector operations mode is entered by using the backtick characters. For instance, adding two vectors may look like this:  
 ```%final = `%vector1 + %vector2`;```  
+
 Any operator inside of the backticks is specified as a special vector operation overload. The supported operators, sorted by precedence, are listed here:  
 |Operator|Description|
 |--------|-----------|
@@ -20,4 +21,5 @@ The ```%muzzleVelocity - %speedLoss + %client.getSpeedMod()``` calculation is pe
 
 Even though there is no vector distance operator, we are able to use the definition of euclidean distance to find the distance between two vectors using the available syntax.  
 ```%distance = `||%point1 - %point2||`;```  
+
 This calculates the distance using the euclidean distance formula. Additionally, eggscript is smart enough to recognize this specific syntax as a vector distance calculation and will polyfill this expression down using ```vectorDist(...)```, instead of ```vectorLen(vectorSub(...)))```.
