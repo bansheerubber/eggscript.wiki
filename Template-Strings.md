@@ -5,4 +5,4 @@ For instance, we can declare a string template as so:
 This declaration will polyfill down to:  
 ```%variable = "Welcome to " @ %client.getPlayerName() @ "'s server!";```  
 
-Any expression can be performed inside of the template string escape, making designing user interfaces much easier.
+Any expression can be performed inside of the template string's escape, making designing user interfaces much easier.
