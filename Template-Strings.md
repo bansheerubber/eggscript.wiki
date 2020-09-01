@@ -6,8 +6,6 @@ This declaration will polyfill down to:
 ```%variable = "Welcome to " @ (%client.getPlayerName()) @ "'s server!";```  
 
 Another example:  
-```%purchaseMessage = $"<br><br>\c6{%itemName} costs \c3{%price} {$MD::CurrencyName}\c6.";```  
+```%purchaseMessage = $"<br><br>\c6{%itemName} costs \c3{%item.getPrice() * %itemSale} {$MD::CurrencyName}\c6.";```  
 polyfills to:  
-```%purchaseMessage = "<br><br>\c6" @ (%itemName) @ " costs \c3" @ (%price) @ " " @ ($MD::CurrencyName) @ "\c6.";```
-
-Any expression can be performed inside of the template string's escape, making designing user interfaces much easier.
+```%purchaseMessage = "<br><br>\c6" @ (%itemName) @ " costs \c3" @ (%item.getPrice() * %itemSale) @ " " @ ($MD::CurrencyName) @ "\c6.";```
