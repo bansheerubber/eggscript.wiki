@@ -25,7 +25,7 @@ The ```%muzzleVelocity - %speedLoss + %client.getSpeedMod()``` calculation is pe
 
 ***
 
-Even though there is no vector distance operator, we are able to use the definition of euclidean distance to find the distance between two vectors using the available syntax.  
+Even though there is no vector distance operator, we are able to use the definition of euclidean distance to find the distance between two vectors using the available syntax:  
 ```%distance = `||%point1 - %point2||`;```  
 
 This calculates the distance using the euclidean distance formula. Additionally, eggscript is smart enough to recognize this specific syntax as a vector distance calculation and will polyfill this expression down using ```vectorDist(...)```, instead of ```vectorLen(vectorSub(...)))```.
