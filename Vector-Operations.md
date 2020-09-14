@@ -21,7 +21,7 @@ Any operator inside of the backticks is specified as a special vector operation 
 
 As suggested by the list, vector operations mode can be escaped while still inside of the backticks. For instance, if we want to calculate the muzzle velocity of a projectile and want to do it all inside of one line of code, we could write:  
 ```%muzzleVelocity = `%aimVector * {%muzzleVelocity - %speedLoss + %client.getSpeedMod()}`;```  
-The ```%muzzleVelocity - %speedLoss + %client.getSpeedMod()``` calculation is performed as a scalar subtraction operation. Any operations performed of the vector operation escape operators are treated as scalar operations.  
+The ```%muzzleVelocity - %speedLoss + %client.getSpeedMod()``` calculation is performed as a scalar mathematics operation. Any operations performed of the vector operation escape operators are treated as scalar operations.  
 
 ***
 
