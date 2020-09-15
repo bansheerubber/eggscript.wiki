@@ -57,4 +57,17 @@ transpiles to
 	),
 	%objectPosition
 );
+```  
+
+```
+%obj.antiGravityZone.setTransform(`%obj.getPosition() + "-2 2 -2"`);
+```  
+transpiles to  
+```
+%obj.antiGravityZone.setTransform(
+	vectorAdd(
+		%obj.getPosition(),
+		"-2 2 -2"
+	)
+);
 ```
