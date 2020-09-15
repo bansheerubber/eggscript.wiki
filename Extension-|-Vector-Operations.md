@@ -17,28 +17,23 @@ Any operator inside of the backticks is specified as a special vector operation 
 |%vector + %vector|add together two vectors|
 |%vector - %vector|subtract together two vectors|
 
-***
 ## Escaping Vector Mode
 As suggested by the list, vector operations mode can be escaped while still inside of the backticks. For instance, if we want to calculate the muzzle velocity of a projectile and want to do it all inside of one line of code, we could write:  
 ```%muzzleVelocity = `%aimVector * {%muzzleVelocity - %speedLoss + %client.getSpeedMod()}`;```  
 The ```%muzzleVelocity - %speedLoss + %client.getSpeedMod()``` calculation is performed as a scalar mathematics operation. Any operations performed of the vector operation escape operators are treated as scalar operations.  
 
-***
 ## Vector Distance
 Even though there is no vector distance operator, we are able to use the definition of euclidean distance to find the distance between two vectors using the available syntax:  
 ```%distance = `||%point1 - %point2||`;```  
 
 This calculates the distance using the euclidean distance formula. Additionally, eggscript is smart enough to recognize this specific syntax as a vector distance calculation and will polyfill this expression down using ```vectorDist(...)```, instead of ```vectorLen(vectorSub(...)))```.
 
-***
 ## Scalar Type Implicit And Explicit Declaration
 Using the vector operations escape operators, we can explicitly specify the type of operands in division and multiplication expressions. Without the escape operators, eggscript assumes that the scalar will be on the right hand side of the ```/``` or ```*``` operator, and will print a warning to the console. This right hand scalar rule matches the order of ```vectorScale```'s arguments. However, when using the escape operators, we can have the scalar on any side of the operator that we want. For instance, ```%vector = `{%scalar} * %eyeVector`;``` will not throw an error or a warning and will be correctly polyfilled down to ```%vector = vectorScale(%eyeVector, %scalar);```.
 
-***
 ## Vector Component Access
 We are able to access components of a vector using ```.xyzw```, or any combination thereof. For instance, if we want to get the ```xy``` coordinates from a vector, we could write: ```%components = `%vector.xy`;```. This will transpile to ```%components = getWord(%vector, 0) SPC getWord(%vector, 1);```. We can also rearrange the components and it will rearrange the result: ```%components = `%vector.yx`;``` will transpile to ```%components = getWord(%vector, 1) SPC getWord(%vector, 0);```. There are some situations were you might want to 0 out one of the components or enforce a specific order. For instance, if you wanted to have a vector equal to ```%xz = getWord(%vector, 0) SPC "0" SPC getWord(%vector, 1);```. This is possible through the component access notation. To zero out a component, we use the ```_``` character. For instance, to build the expression mentioned, we could write: ```%xz = `%vector.x_z`;``` to achieve the same effect.
 
-***
 ## Examples
 Here are some examples of more complicated vector operations, along with their polyfills:
 ```
