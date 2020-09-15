@@ -59,6 +59,7 @@ transpiles to
 );
 ```  
 
+Another example:
 ```
 %obj.antiGravityZone.setTransform(`%obj.getPosition() + "-2 2 -2"`);
 ```  
