@@ -36,6 +36,10 @@ Using the vector operations escape operators, we can explicitly specify the type
 
 ***
 
+We are able to access components of a vector using ```.xyzw```, or any combination thereof. For instance, if we want to get the ```xy``` coordinates from a vector, we could write: ```%components = `%vector.xy`;```. This will transpile to ```%components = getWord(%vector, 0) SPC getWord(%vector, 1);```. We can also rearrange the components and it will rearrange the result: ```%components = `%vector.yx`;``` will transpile to ```%components = getWord(%vector, 1) SPC getWord(%vector, 0);```. There are some situations were you might want to 0 out one of the components or enforce a specific order. For instance, if you wanted to have a vector equal to ```%xz = getWord(%vector, 0) SPC "0" SPC getWord(%vector, 1);```. This is possible through the component access notation. To zero out a component, we use the ```_``` character. For instance, to build the expression mentioned, we could write: ```%xz = `%vector.x_z`;``` to achieve the same effect.
+
+***
+
 Here are some examples of more complicated vector operations, along with their polyfills:
 ```
 %worldBoxCorner1 = `getWords(%objectBox, 0, 2) / 4 + %objectPosition`;
