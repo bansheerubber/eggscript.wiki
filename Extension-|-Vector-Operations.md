@@ -71,4 +71,17 @@ transpiles to
 		"-2 2 -2"
 	)
 );
+```  
+
+Another example:  
+```
+if(`||%this.getPosition() - %brick.getPosition()||` < 15 && !isObject(%brick.bot)) {
+	%brick.getDatablock().spawnBot(%brick);
+}
+```  
+transpiles to
+```
+if(vectorDist(%this.getPosition(), %brick.getPosition()) < 15 && !isObject(%brick.bot)) {
+	%brick.getDatablock().spawnBot(%brick);
+}
 ```
