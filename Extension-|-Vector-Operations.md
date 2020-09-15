@@ -37,10 +37,13 @@ Using the vector operations escape operators, we can explicitly specify the type
 ***
 
 Here are some examples of more complicated vector operations, along with their polyfills:
-```%worldBoxCorner1 = `getWords(%objectBox, 0, 2) / 4 + %objectPosition`;
-%worldBoxCorner2 = `getWords(%objectBox, 3, 6) / 4 + %objectPosition`;```  
+```
+%worldBoxCorner1 = `getWords(%objectBox, 0, 2) / 4 + %objectPosition`;
+%worldBoxCorner2 = `getWords(%objectBox, 3, 6) / 4 + %objectPosition`;
+```  
 transpiles to
-```%worldBoxCorner1 = vectorAdd(
+```
+%worldBoxCorner1 = vectorAdd(
 	vectorScale(
 		getWords(%objectBox, 0, 2),
 		1 / 4
@@ -53,4 +56,5 @@ transpiles to
 		1 / 4
 	),
 	%objectPosition
-);```
+);
+```
