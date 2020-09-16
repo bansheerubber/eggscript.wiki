@@ -10,6 +10,7 @@ Any operator inside of the backticks is specified as a special vector operation 
 |{...}|exits vector operations mode temporarily and allows scalar calculations to be made|
 |\|\|...\|\||gets the vector length of the expression inside of it|
 |^%vector|get the unit of a vector|
+|%vector # %vector|perform the cross product between two vectors|
 |%vector * %scalar|multiply a vector by a scalar|
 |%vector / %scalar|multiply a vector by a scalar|
 |%vector . %vector|find the dot product between two vectors|
