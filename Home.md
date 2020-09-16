@@ -9,6 +9,8 @@ This is an extension of TorqueScript, as mentioned above. What this means is egg
 
 This currently is a WIP and is open to extension suggestions. To suggest a feature, create an issue with the "suggestion" label and explain your submission in detail. If it is an extension of syntax, provide some examples and what the examples will polyfill to. Also, if you have a problem with any of the syntax the eggscript extensions use, also feel free to open an issue and suggestion alternatives.  
 
+Play around with eggscript here: https://bansheerubber.com/eggscript/  
+
 ### Usage:
 There are two executables provided. One of them is a bash file, and the other is a Windows .cmd file. The differences are not important, and the usage between the two is the same.
 
