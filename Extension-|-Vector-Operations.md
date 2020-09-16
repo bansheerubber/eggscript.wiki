@@ -87,3 +87,34 @@ if(vectorDist(%this.getPosition(), %brick.getPosition()) < 15 && !isObject(%bric
 	%brick.getDatablock().spawnBot(%brick);
 }
 ```
+
+Creating a basis matrix:
+```
+%rightVector = `^(%obj.getEyeVector() # "0 0 1")`;
+%upVector = `%rightVector # %obj.getEyeVector()`;
+
+%upVectorOneLine = `^(%obj.getEyeVector() # "0 0 1") # %obj.getEyeVector()`;
+```
+transpiles to
+```
+%rightVector = vectorNormalize(
+	vectorCross(
+		%obj.getEyeVector(),
+		"0 0 1"
+	)
+);
+%upVector = vectorCross(
+	%rightVector,
+	%obj.getEyeVector()
+);
+
+%upVectorOneLine = vectorCross(
+	vectorNormalize(
+		vectorCross(
+			%obj.getEyeVector(),
+			"0 0 1"
+		)
+	),
+	%obj.getEyeVector()
+);
+```
